@@ -1,0 +1,71 @@
+{
+  "geode": "v6.2.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "karma4eek.showcase-studio",
+  "name": "Karma Showcase Studio",
+  "version": "v0.1.0",
+  "developer": "Karma4eek",
+  "description": "Showcase recording workflow foundation and render-profile settings for Geometry Dash.",
+  "tags": ["utility", "enhancement", "customization", "offline"],
+  "settings": {
+    "auto_arm": {
+      "name": "Auto-arm showcase",
+      "description": "Prepare a showcase session when a level starts. Video capture backend is not included in this prototype.",
+      "type": "bool",
+      "default": false
+    },
+    "capture_fps": {
+      "name": "Target capture FPS",
+      "description": "Requested output frame rate for a future capture backend.",
+      "type": "int",
+      "default": 60,
+      "min": 30,
+      "max": 240
+    },
+    "capture_width": {
+      "name": "Output width",
+      "description": "Requested output width in pixels for a future capture backend.",
+      "type": "int",
+      "default": 1920,
+      "min": 640,
+      "max": 3840
+    },
+    "capture_height": {
+      "name": "Output height",
+      "description": "Requested output height in pixels for a future capture backend.",
+      "type": "int",
+      "default": 1080,
+      "min": 360,
+      "max": 2160
+    },
+    "bitrate_mbps": {
+      "name": "Video bitrate (Mbps)",
+      "description": "Requested video bitrate for a future capture backend.",
+      "type": "int",
+      "default": 20,
+      "min": 4,
+      "max": 100
+    },
+    "enhanced_glow": {
+      "name": "Enhanced glow (experimental)",
+      "description": "Reserved render-profile option. Does not currently inject bloom or RTX lighting.",
+      "type": "bool",
+      "default": false
+    },
+    "bloom": {
+      "name": "Bloom (experimental)",
+      "description": "Reserved post-processing option; requires a render backend.",
+      "type": "bool",
+      "default": false
+    },
+    "auto_stop_on_complete": {
+      "name": "Stop capture on level completion",
+      "description": "Reserved automation option for a future capture backend.",
+      "type": "bool",
+      "default": true
+    }
+  }
+}
