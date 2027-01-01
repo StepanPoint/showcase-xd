@@ -1,71 +1,192 @@
 {
-  "geode": "v6.2.0",
+  "geode": "6.2.0",
   "gd": {
-    "win": "2.2091",
-    "android": "2.2091"
+    "win": "2.2091"
   },
-  "id": "karma4eek.showcase-studio",
-  "name": "Karma Showcase Studio",
-  "version": "v0.1.0",
-  "developer": "Karma4eek",
-  "description": "Showcase recording workflow foundation and render-profile settings for Geometry Dash.",
-  "tags": ["utility", "enhancement", "customization", "offline"],
+  "id": "voidxd.showcase-recorder",
+  "name": "Showcase Recorder",
+  "version": "v1.0.0",
+  "developer": "voidxd",
+  "description": "Auto records level showcases with bloom and quality settings.",
   "settings": {
-    "auto_arm": {
-      "name": "Auto-arm showcase",
-      "description": "Prepare a showcase session when a level starts. Video capture backend is not included in this prototype.",
-      "type": "bool",
-      "default": false
+    "t1": {
+      "type": "title",
+      "name": "Recording"
     },
-    "capture_fps": {
-      "name": "Target capture FPS",
-      "description": "Requested output frame rate for a future capture backend.",
+    "enabled": {
+      "type": "bool",
+      "name": "Auto record",
+      "default": true,
+      "description": "Records every attempt. Only completed runs are saved."
+    },
+    "noclip": {
+      "type": "bool",
+      "name": "Noclip while recording",
+      "default": false,
+      "description": "The player cannot die. The video is not a legit completion."
+    },
+    "macro": {
+      "type": "string",
+      "name": "Macro",
+      "default": "off",
+      "one-of": [
+        "off",
+        "record",
+        "play"
+      ],
+      "description": "record: saves your inputs on completion. play: replays them."
+    },
+    "tail": {
+      "type": "float",
+      "name": "Seconds after finish",
+      "default": 4.0,
+      "min": 0.0,
+      "max": 15.0,
+      "description": ""
+    },
+    "t2": {
+      "type": "title",
+      "name": "Quality"
+    },
+    "resolution": {
+      "type": "string",
+      "name": "Resolution",
+      "default": "1080p",
+      "one-of": [
+        "720p",
+        "1080p",
+        "1440p",
+        "2160p"
+      ],
+      "description": ""
+    },
+    "fps": {
       "type": "int",
+      "name": "FPS",
       "default": 60,
       "min": 30,
-      "max": 240
+      "max": 240,
+      "description": ""
     },
-    "capture_width": {
-      "name": "Output width",
-      "description": "Requested output width in pixels for a future capture backend.",
+    "encoder": {
+      "type": "string",
+      "name": "Encoder",
+      "default": "libx264",
+      "one-of": [
+        "libx264",
+        "h264_nvenc",
+        "hevc_nvenc",
+        "h264_amf",
+        "h264_qsv"
+      ],
+      "description": "nvenc: NVIDIA, amf: AMD, qsv: Intel"
+    },
+    "quality": {
       "type": "int",
-      "default": 1920,
-      "min": 640,
-      "max": 3840
+      "name": "Quality (lower = better)",
+      "default": 18,
+      "min": 0,
+      "max": 40,
+      "description": ""
     },
-    "capture_height": {
-      "name": "Output height",
-      "description": "Requested output height in pixels for a future capture backend.",
+    "preset": {
+      "type": "string",
+      "name": "x264 preset",
+      "default": "medium",
+      "one-of": [
+        "ultrafast",
+        "veryfast",
+        "medium",
+        "slow",
+        "slower"
+      ],
+      "description": ""
+    },
+    "music": {
+      "type": "bool",
+      "name": "Add level music",
+      "default": true,
+      "description": ""
+    },
+    "t3": {
+      "type": "title",
+      "name": "Effects"
+    },
+    "glow": {
+      "type": "bool",
+      "name": "RTX glow (bloom)",
+      "default": false,
+      "description": ""
+    },
+    "glow-strength": {
+      "type": "float",
+      "name": "Glow strength",
+      "default": 0.6,
+      "min": 0.0,
+      "max": 1.0,
+      "description": ""
+    },
+    "glow-threshold": {
+      "type": "float",
+      "name": "Glow threshold",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 0.95,
+      "description": "Lower = more things glow"
+    },
+    "glow-radius": {
+      "type": "float",
+      "name": "Glow radius",
+      "default": 18.0,
+      "min": 2.0,
+      "max": 60.0,
+      "description": ""
+    },
+    "saturation": {
+      "type": "float",
+      "name": "Saturation",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 2.0,
+      "description": ""
+    },
+    "contrast": {
+      "type": "float",
+      "name": "Contrast",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "description": ""
+    },
+    "sharpen": {
+      "type": "float",
+      "name": "Sharpen",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.5,
+      "description": ""
+    },
+    "chromatic": {
       "type": "int",
-      "default": 1080,
-      "min": 360,
-      "max": 2160
+      "name": "Chromatic aberration",
+      "default": 0,
+      "min": 0,
+      "max": 8,
+      "description": ""
     },
-    "bitrate_mbps": {
-      "name": "Video bitrate (Mbps)",
-      "description": "Requested video bitrate for a future capture backend.",
+    "vignette": {
+      "type": "bool",
+      "name": "Vignette",
+      "default": false,
+      "description": ""
+    },
+    "motion-blur": {
       "type": "int",
-      "default": 20,
-      "min": 4,
-      "max": 100
-    },
-    "enhanced_glow": {
-      "name": "Enhanced glow (experimental)",
-      "description": "Reserved render-profile option. Does not currently inject bloom or RTX lighting.",
-      "type": "bool",
-      "default": false
-    },
-    "bloom": {
-      "name": "Bloom (experimental)",
-      "description": "Reserved post-processing option; requires a render backend.",
-      "type": "bool",
-      "default": false
-    },
-    "auto_stop_on_complete": {
-      "name": "Stop capture on level completion",
-      "description": "Reserved automation option for a future capture backend.",
-      "type": "bool",
-      "default": true
+      "name": "Motion blur samples",
+      "default": 1,
+      "min": 1,
+      "max": 8,
+      "description": "1 = off. Rendering gets N times slower."
     }
   }
 }
