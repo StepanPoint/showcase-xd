@@ -21,10 +21,16 @@ static void notify(std::string const& text, NotificationIcon icon) {
     Notification::create(text, icon, 3.f)->show();
 }
 
+// Geode returns asp::fs::Path (UTF-8), the mod works with std::filesystem.
+static fs::path toStd(asp::fs::Path const& path) {
+    return fs::path(utils::string::utf8ToWide(path.string()));
+}
+static fs::path saveDir() { return toStd(Mod::get()->getSaveDir()); }
+
 // ---------------------------------------------------------------- ffmpeg
 
 static std::wstring ffmpegExe() {
-    auto local = Mod::get()->getConfigDir() / "ffmpeg.exe";
+    fs::path local = toStd(Mod::get()->getConfigDir()) / "ffmpeg.exe";
     std::error_code ec;
     return fs::exists(local, ec) ? local.wstring() : L"ffmpeg.exe";
 }
@@ -125,7 +131,7 @@ struct Recorder {
         musicFrame = -1;
         completed = false;
 
-        auto dir = Mod::get()->getSaveDir() / "videos";
+        fs::path dir = saveDir() / "videos";
         std::error_code ec;
         fs::create_directories(dir, ec);
         auto name = fmt::format("level_{}_{}", pl->m_level->m_levelID.value(), std::time(nullptr));
@@ -238,7 +244,7 @@ struct Macro {
     bool injecting = false;
 
     static fs::path file(GJGameLevel* level) {
-        auto dir = Mod::get()->getSaveDir() / "macros";
+        fs::path dir = saveDir() / "macros";
         std::error_code ec;
         fs::create_directories(dir, ec);
         int id = level->m_levelID.value();
@@ -402,10 +408,11 @@ class $modify(RecorderPause, PauseLayer) {
         };
         add("Rec settings", size.width / 2 - 55.f, [](auto) { openSettingsPopup(Mod::get()); });
         add("Videos", size.width / 2 + 55.f, [](auto) {
-            auto dir = Mod::get()->getSaveDir() / "videos";
+            fs::path dir = saveDir() / "videos";
             std::error_code ec;
             fs::create_directories(dir, ec);
-            utils::file::openFolder(dir);
+            std::string utf8 = utils::string::wideToUtf8(dir.wstring());
+            utils::file::openFolder(utf8);
         });
         this->addChild(menu, 20);
     }

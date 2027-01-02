@@ -1,4 +1,4 @@
-# Showcase Recorder (Geode, Windows, GD 2.2091, Geode 6.2.0+)
+# Showcase Studio (Geode, Windows, GD 2.2091, Geode 6.2.0+)
 
 Автоматически записывает прохождение уровня в MP4.
 
